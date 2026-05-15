@@ -1,0 +1,19 @@
+services:
+  - type: worker
+    name: job-alert-system
+    runtime: node
+    plan: free
+    rootDir: job-alert-system   # Points to subfolder in your repo
+    buildCommand: npm install
+    startCommand: node index.js
+    envVars:
+      - key: RENDER
+        value: "true"
+      - key: GOOGLE_SHEET_ID
+        sync: false
+      - key: GOOGLE_CREDENTIALS_JSON
+        sync: false
+    disk:
+      name: whatsapp-data
+      mountPath: /data
+      sizeGB: 1
